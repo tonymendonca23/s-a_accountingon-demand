@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionIntro from '../../components/SectionIntro.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { servicePages } from '../../data/service-pages';
+import { siteData } from '../../data/site';
+---
+
+<BaseLayout
+	title={`Accounting Services | ${siteData.company.name}`}
+	description="Explore the firm’s business services, GRA services, NIS services and legal support pages."
+>
+	<main class="page-shell">
+		<SiteHeader />
+		<section class="service-page-hero service-page-hero--listing">
+			<div class="container service-page-hero__grid">
+				<div>
+					<SectionIntro
+						eyebrow="Service Pages"
+						title="Choose the service area that matches the filing, payroll or business-admin work you need handled."
+						description="Browse focused pages for business registration, GRA support, NIS administration and documentation help, then contact the firm from the service that fits your need."
+					/>
+				</div>
+			</div>
+		</section>
+
+		<section class="service-page-section">
+			<div class="container service-listing-grid">
+				{
+					servicePages.map((service) => (
+						<article class="service-link-card">
+							<span>{service.title}</span>
+							<h2>{service.seoTitle}</h2>
+							<p>{service.description}</p>
+							<a class="button button--secondary" href={`/services/${service.slug}/`}>
+								View Service Page
+							</a>
+						</article>
+					))
+				}
+			</div>
+		</section>
+		<SiteFooter />
+	</main>
+</BaseLayout>

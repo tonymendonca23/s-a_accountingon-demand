@@ -1,0 +1,27 @@
+---
+import type { ServiceCategory } from '../data/site';
+
+type Props = {
+	service: ServiceCategory;
+};
+
+const { service } = Astro.props;
+---
+
+<article class="service-card">
+	<div class="service-card__top">
+		<div class="service-card__badge">{service.badge}</div>
+		<div>
+			<h3>{service.title}</h3>
+			<p>{service.description}</p>
+		</div>
+	</div>
+	<ul>
+		{
+			service.items.map((item) => (
+				<li>{item}</li>
+			))
+		}
+	</ul>
+	{service.href && <a class="service-card__link" href={service.href}>View service page</a>}
+</article>

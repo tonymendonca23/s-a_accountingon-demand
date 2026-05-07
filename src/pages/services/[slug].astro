@@ -1,0 +1,111 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionIntro from '../../components/SectionIntro.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { servicePages } from '../../data/service-pages';
+import { siteData } from '../../data/site';
+
+export const getStaticPaths = (() =>
+	servicePages.map((service) => ({
+		params: { slug: service.slug },
+		props: { service },
+	}))) satisfies GetStaticPaths;
+
+const { service } = Astro.props;
+const faqSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: service.faq.map((item: { question: string; answer: string }) => ({
+		'@type': 'Question',
+		name: item.question,
+		acceptedAnswer: {
+			'@type': 'Answer',
+			text: item.answer,
+		},
+	})),
+};
+---
+
+<BaseLayout title={`${service.seoTitle} | ${siteData.company.name}`} description={service.description}>
+	<Fragment slot="structured-data">
+		<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+	</Fragment>
+	<main class="page-shell">
+		<SiteHeader />
+		<section class="service-page-hero">
+			<div class="container service-page-hero__grid">
+				<div>
+					<SectionIntro eyebrow="Guyana Accounting Service" title={service.seoTitle} description={service.description} />
+					<p class="service-page-intro">{service.intro}</p>
+					<div class="hero__actions">
+						<a class="button button--primary" href="/#contact">Book A Consultation</a>
+						<a class="button button--secondary" href="/services/">All Services</a>
+					</div>
+				</div>
+				<div class="service-page-meta">
+					<strong>{service.title}</strong>
+					<p>Clear scope, local terminology and direct next steps for clients who already know what service they need.</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="service-page-section">
+			<div class="container service-page-content-grid">
+				<article class="service-page-card">
+					<h2>What this service helps with</h2>
+					<ul class="service-page-list">
+						{
+							service.benefits.map((item: string) => (
+								<li>{item}</li>
+							))
+						}
+					</ul>
+				</article>
+				<article class="service-page-card">
+					<h2>Included deliverables</h2>
+					<ul class="service-page-list">
+						{
+							service.deliverables.map((item: string) => (
+								<li>{item}</li>
+							))
+						}
+					</ul>
+				</article>
+			</div>
+		</section>
+
+		<section class="service-page-section">
+			<div class="container">
+				<SectionIntro
+					eyebrow="Frequently Asked Questions"
+					title={`Questions about ${service.title.toLowerCase()}`}
+					description="These FAQs clarify what is included, who the service suits and how it connects to the broader accounting workflow."
+				/>
+				<div class="service-page-faq-grid">
+					{
+						service.faq.map((item: { question: string; answer: string }) => (
+							<article class="service-page-card">
+								<h3>{item.question}</h3>
+								<p>{item.answer}</p>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<section class="service-page-section">
+			<div class="container service-page-cta">
+				<h2>Need help with this service?</h2>
+				<p>Reach out and mention the exact service you need so the conversation can start with the right documents, filings or compliance task.</p>
+				<div class="hero__actions">
+					<a class="button button--primary" href="tel:+5926527513">Call +592-652-7513</a>
+					<a class="button button--secondary" href="mailto:saaccondemand@gmail.com">Email The Firm</a>
+				</div>
+			</div>
+		</section>
+		<SiteFooter />
+	</main>
+</BaseLayout>

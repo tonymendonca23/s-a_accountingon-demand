@@ -1,17 +1,242 @@
 ---
-
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactItem from '../components/ContactItem.astro';
+import ProcessCard from '../components/ProcessCard.astro';
+import SectionIntro from '../components/SectionIntro.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import StatCard from '../components/StatCard.astro';
+import { siteData } from '../data/site';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title={siteData.company.name} description={siteData.company.description}>
+	<a class="skip-link" href="#main-content">Skip to content</a>
+	<main class="page-shell">
+		<SiteHeader contactHref="#contact" />
+		<div id="top"></div>
+		<div id="main-content"></div>
+		<section class="hero">
+			<div class="container hero__grid">
+				<div class="hero__copy">
+					<div class="brand-chip">
+						<div class="brand-chip__mark">SA</div>
+						<div>
+							<p>{siteData.company.name}</p>
+							<span>{siteData.hero.eyebrow}</span>
+						</div>
+					</div>
+					<h1>{siteData.hero.title}</h1>
+					<p class="hero__lede">{siteData.hero.subtitle}</p>
+					<div class="hero__actions">
+						<a class="button button--primary" href={siteData.hero.primaryCta.href}>
+							{siteData.hero.primaryCta.label}
+						</a>
+						<a class="button button--ghost" href={siteData.hero.secondaryCta.href}>
+							{siteData.hero.secondaryCta.label}
+						</a>
+					</div>
+					<ul class="hero__highlights">
+						{
+							siteData.hero.highlights.map((highlight) => (
+								<li>{highlight}</li>
+							))
+						}
+					</ul>
+					<div class="hero-ledger">
+						{
+							siteData.insightPillars.map((pillar) => (
+								<article class="hero-ledger__item">
+									<span>{pillar.metric}</span>
+									<strong>{pillar.title}</strong>
+									<p>{pillar.description}</p>
+								</article>
+							))
+						}
+					</div>
+				</div>
+
+				<div class="hero-panel">
+					<div class="hero-panel__card hero-panel__card--accent">
+						<p>Built for people who need the paperwork to stop piling up.</p>
+						<strong>TIN work, payroll, tax, NIS and company filings handled in one place.</strong>
+					</div>
+					<div class="hero-panel__surface">
+						<div class="hero-panel__statement">
+							<div>
+								<span>Compliance board</span>
+								<strong>Current Guyana business administration</strong>
+							</div>
+							<ul>
+								<li><span>GRA eServices</span><strong>Prepared</strong></li>
+								<li><span>NIS schedule</span><strong>Tracked</strong></li>
+								<li><span>Annual return</span><strong>In view</strong></li>
+							</ul>
+						</div>
+						<div class="hero-panel__metric">
+							<span>Focused on</span>
+							<strong>Small business follow-through</strong>
+						</div>
+						<div class="hero-panel__list">
+							<span>Trusted support areas</span>
+							<ul>
+								{
+									siteData.trustPoints.map((point) => (
+										<li>{point}</li>
+									))
+								}
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="cadence" aria-label="Compliance cadence">
+			<div class="container cadence__inner">
+				<div class="cadence__header">
+					<span>Guyana compliance rhythm</span>
+					<h2>Structured around the filing cycle most businesses actually live with.</h2>
+				</div>
+				<div class="cadence__grid">
+					{
+						siteData.cadence.map((entry) => (
+							<article class="cadence-card">
+								<div class="cadence-card__top">
+									<span>{entry.period}</span>
+									<h3>{entry.title}</h3>
+								</div>
+								<p>{entry.description}</p>
+								<ul>
+									{
+										entry.items.map((item) => (
+											<li>{item}</li>
+										))
+									}
+								</ul>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<section class="overview" id="about">
+			<div class="container overview__grid">
+				<div>
+					<SectionIntro
+						eyebrow="About Us"
+						title="Practical accounting support for people who need the forms, filings and records kept current."
+						description={siteData.company.description}
+					/>
+					<p class="overview__body">{siteData.company.location}</p>
+				</div>
+				<div class="stats-grid">
+					{
+						siteData.stats.map((stat) => (
+							<StatCard stat={stat} />
+						))
+					}
+				</div>
+			</div>
+			<div class="container audience-grid">
+				{
+					siteData.audiencePoints.map((point) => (
+						<article class="audience-card">
+							<h3>{point.title}</h3>
+							<p>{point.description}</p>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="services" id="services">
+			<div class="container">
+				<SectionIntro
+					eyebrow="Services"
+					title="Accounting, tax and business-support services grouped by the work clients actually need done."
+					description="Explore service areas built around GRA obligations, NIS administration, company-record updates and the recurring support that keeps a business in order."
+					align="center"
+				/>
+				<div class="services-grid">
+					{
+						siteData.serviceCategories.map((service) => (
+							<ServiceCard service={service} />
+						))
+					}
+				</div>
+				<div class="services__footer-link">
+					<a class="button button--secondary" href="/services/">Browse all service pages</a>
+				</div>
+			</div>
+		</section>
+
+		<section class="process" id="process">
+			<div class="container process__grid">
+				<div>
+					<SectionIntro
+						eyebrow="How It Works"
+						title="Simple enough for a founder, structured enough for GRA and NIS work."
+						description="The process is straightforward: identify what applies, organise the documents, then keep the next obligation from becoming another scramble."
+					/>
+				</div>
+				<div class="process-list">
+					{
+						siteData.process.map((step, index) => (
+							<ProcessCard step={step} index={index} />
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<section class="proof">
+			<div class="container proof__grid">
+				<div>
+					<SectionIntro
+						eyebrow="What People Usually Need"
+						title="The common pressure points behind most first conversations."
+						description="These are the situations we hear most often from individuals and businesses trying to catch up on filings or formalise their records."
+					/>
+				</div>
+				<div class="testimonial-stack">
+					{
+						siteData.testimonials.map((testimonial) => (
+							<article class="testimonial-card">
+								<p>“{testimonial.quote}”</p>
+								<strong>{testimonial.name}</strong>
+								<span>{testimonial.role}</span>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<section class="contact" id="contact">
+			<div class="container contact__grid">
+				<div class="contact__copy">
+					<SectionIntro
+						eyebrow="Contact"
+						title="Start with the GRA, NIS, payroll or registration task that is slowing you down."
+						description="Call or email with the exact issue you need help with, whether that is VAT, PAYE, TIN work, annual returns or general company administration."
+					/>
+					<p class="contact__note">{siteData.company.tagline}</p>
+					<div class="contact__cta-row">
+						<a class="button button--primary" href="tel:+5926527513">Call Now</a>
+						<a class="button button--secondary" href="mailto:saaccondemand@gmail.com">Email Us</a>
+					</div>
+				</div>
+				<div class="contact-card">
+					{
+						siteData.contactLinks.map((item) => (
+							<ContactItem item={item} />
+						))
+					}
+				</div>
+			</div>
+		</section>
+		<SiteFooter />
+	</main>
+</BaseLayout>

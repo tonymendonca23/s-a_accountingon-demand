@@ -1,0 +1,56 @@
+<div class="theme-toggle" role="radiogroup" aria-label="Theme selection">
+	<button class="theme-toggle__option" type="button" data-theme="light" role="radio" aria-checked="false">
+		Light
+	</button>
+	<button class="theme-toggle__option" type="button" data-theme="dark" role="radio" aria-checked="false">
+		Dark
+	</button>
+	<button class="theme-toggle__option" type="button" data-theme="system" role="radio" aria-checked="false">
+		System
+	</button>
+</div>
+
+<script is:inline>
+	const storageKey = 'theme-preference';
+	const root = document.documentElement;
+	const getSystemTheme = () =>
+		window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
+	const applyTheme = (theme) => {
+		const activeTheme = theme === 'system' ? getSystemTheme() : theme;
+
+		if (theme === 'system') {
+			localStorage.removeItem(storageKey);
+		} else {
+			localStorage.setItem(storageKey, theme);
+		}
+
+		root.setAttribute('data-theme', activeTheme);
+		root.setAttribute('data-theme-preference', theme);
+		root.style.colorScheme = activeTheme;
+
+		document.querySelectorAll('.theme-toggle__option').forEach((option) => {
+			const isActive = option.dataset.theme === theme;
+			option.classList.toggle('is-active', isActive);
+			option.setAttribute('aria-checked', String(isActive));
+			option.setAttribute('data-current-theme', activeTheme);
+		});
+	};
+
+	const initialTheme = localStorage.getItem(storageKey) ?? 'system';
+	applyTheme(initialTheme);
+
+	document.querySelector('.theme-toggle')?.addEventListener('click', (event) => {
+		const target = event.target;
+		if (!(target instanceof HTMLButtonElement)) return;
+		const nextTheme = target.dataset.theme;
+		if (!nextTheme) return;
+		applyTheme(nextTheme);
+	});
+
+	window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+		if (!localStorage.getItem(storageKey)) {
+			applyTheme('system');
+		}
+	});
+</script>

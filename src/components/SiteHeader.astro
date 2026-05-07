@@ -1,0 +1,29 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { siteData } from '../data/site';
+
+type Props = {
+	contactHref?: string;
+};
+
+const { contactHref = '/#contact' } = Astro.props;
+---
+
+<header class="site-header">
+	<div class="container site-header__inner">
+		<a class="site-header__brand" href="/" aria-label={`${siteData.company.name} home`}>
+			<span class="site-header__monogram">SA</span>
+			<span>{siteData.company.shortName}</span>
+		</a>
+		<nav class="site-nav" aria-label="Primary navigation">
+			<a href="/#about">About</a>
+			<a href="/#services">Services</a>
+			<a href="/#process">Process</a>
+			<a href={contactHref}>Contact</a>
+		</nav>
+		<div class="site-header__actions">
+			<ThemeToggle />
+			<a class="button button--header" href={contactHref}>Talk To Us</a>
+		</div>
+	</div>
+</header>

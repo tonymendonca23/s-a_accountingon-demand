@@ -1,0 +1,93 @@
+---
+import { siteData } from '../data/site';
+import { seoData } from '../data/seo';
+import '../styles/global.css';
+
+type Props = {
+	title: string;
+	description: string;
+	image?: string;
+	type?: 'website' | 'article';
+};
+
+const { title, description, image = seoData.defaultOgImage, type = 'website' } = Astro.props;
+const siteUrl = Astro.site?.toString() ?? import.meta.env.PUBLIC_SITE_URL ?? seoData.fallbackSiteUrl;
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const imageUrl = new URL(image, siteUrl).toString();
+const socialLinks = siteData.contactLinks.filter((item) => item.href.startsWith('http')).map((item) => item.href);
+const professionalServiceSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'ProfessionalService',
+	name: siteData.company.name,
+	description,
+	url: siteUrl,
+	telephone: '+5926527513',
+	email: 'saaccondemand@gmail.com',
+	image: imageUrl,
+	logo: new URL('/favicon.svg', siteUrl).toString(),
+	serviceType: seoData.serviceType,
+	sameAs: socialLinks,
+	hasOfferCatalog: {
+		'@type': 'OfferCatalog',
+		name: `${siteData.company.name} services`,
+		itemListElement: siteData.serviceCategories.map((service) => ({
+			'@type': 'Offer',
+			itemOffered: {
+				'@type': 'Service',
+				name: service.title,
+				description: service.description,
+			},
+		})),
+	},
+};
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<meta name="robots" content="index, follow" />
+		<meta name="theme-color" content="#0f1217" />
+		<link rel="canonical" href={canonicalUrl} />
+		<meta property="og:site_name" content={siteData.company.name} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content={type} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:locale" content={seoData.locale} />
+		<meta property="og:image" content={imageUrl} />
+		<meta property="og:image:alt" content={siteData.company.name} />
+		<meta name="twitter:card" content={seoData.twitterCard} />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={imageUrl} />
+		<script is:inline>
+			const savedTheme = localStorage.getItem('theme-preference');
+			const activeTheme =
+				savedTheme === 'light' || savedTheme === 'dark'
+					? savedTheme
+					: window.matchMedia('(prefers-color-scheme: dark)').matches
+						? 'dark'
+						: 'light';
+			document.documentElement.setAttribute('data-theme', activeTheme);
+			document.documentElement.setAttribute('data-theme-preference', savedTheme ?? 'system');
+		</script>
+		<script type="application/ld+json" set:html={JSON.stringify(professionalServiceSchema)} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Sora:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<title>{title}</title>
+	</head>
+	<body>
+		<slot />
+		<slot name="structured-data" />
+	</body>
+</html>

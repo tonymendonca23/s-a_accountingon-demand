@@ -1,0 +1,14 @@
+---
+import type { ContactLink } from '../data/site';
+
+type Props = {
+	item: ContactLink;
+};
+
+const { item } = Astro.props;
+---
+
+<a class="contact-item" href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noreferrer' : undefined}>
+	<span>{item.label}</span>
+	<strong>{item.value}</strong>
+</a>
