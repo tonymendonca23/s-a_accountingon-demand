@@ -130,7 +130,7 @@ img {
 
 .site-header__inner {
 	display: grid;
-	grid-template-columns: auto 1fr auto;
+	grid-template-columns: auto 1fr;
 	align-items: center;
 	gap: 1rem;
 	padding: 0.9rem 1rem;
@@ -171,6 +171,51 @@ img {
 	justify-content: center;
 	flex-wrap: wrap;
 	gap: 1rem;
+}
+
+.site-header__panel {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: center;
+	gap: 1rem;
+}
+
+.site-header__toggle {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	justify-items: center;
+	gap: 0.28rem;
+	width: 3rem;
+	height: 3rem;
+	padding: 0.7rem;
+	border-radius: 999px;
+	border: 1px solid var(--color-line);
+	background: var(--color-surface);
+	cursor: pointer;
+	box-shadow: var(--shadow-card);
+	grid-auto-flow: row;
+}
+
+.site-header__toggle span {
+	display: block;
+	width: 1.2rem;
+	height: 2px;
+	border-radius: 999px;
+	background: var(--color-ink);
+	transition: transform var(--transition), opacity var(--transition), background var(--transition);
+}
+
+.site-header[data-menu-open='true'] .site-header__toggle span:nth-child(1) {
+	transform: translateY(6px) rotate(45deg);
+}
+
+.site-header[data-menu-open='true'] .site-header__toggle span:nth-child(2) {
+	opacity: 0;
+}
+
+.site-header[data-menu-open='true'] .site-header__toggle span:nth-child(3) {
+	transform: translateY(-6px) rotate(-45deg);
 }
 
 .site-nav a,
@@ -1059,9 +1104,10 @@ img {
 	place-items: center;
 	border-radius: 50%;
 	background: linear-gradient(135deg, var(--color-brand), #ffe48f);
-	color: #111;
+	color: #3b3f46;
 	font-family: var(--font-display);
 	font-size: 1.35rem;
+	line-height: 1;
 	box-shadow: var(--shadow-card);
 }
 
@@ -1111,6 +1157,24 @@ img {
 	background: rgba(255, 255, 255, 0.62);
 	border: 1px solid rgba(17, 17, 17, 0.08);
 	transition: transform var(--transition), background var(--transition), border-color var(--transition);
+}
+
+.site-footer__link-icon {
+	width: 2.4rem;
+	height: 2.4rem;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background: rgba(242, 187, 22, 0.2);
+	color: #111111;
+	margin-bottom: 0.1rem;
+}
+
+.site-footer__link-icon svg {
+	width: 1.2rem;
+	height: 1.2rem;
+	display: block;
 }
 
 .site-footer__link-card span {
@@ -1171,6 +1235,15 @@ img {
 [data-theme='dark'] .site-footer__link-card {
 	background: rgba(255, 255, 255, 0.04);
 	border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .site-footer__link-icon {
+	background: rgba(82, 198, 187, 0.16);
+	color: #f7f1e6;
+}
+
+[data-theme='dark'] .site-footer__monogram {
+	color: #3b3f46;
 }
 
 [data-theme='dark'] .site-footer__link-card:hover,
@@ -1371,12 +1444,49 @@ img {
 	}
 
 	.site-header__inner {
-		grid-template-columns: 1fr;
+		grid-template-columns: 1fr auto;
 		border-radius: 1.5rem;
 	}
 
+	.site-header__toggle {
+		display: inline-grid;
+	}
+
+	.site-header__panel {
+		grid-column: 1 / -1;
+		grid-template-columns: 1fr;
+		align-items: stretch;
+		max-height: 0;
+		opacity: 0;
+		overflow: hidden;
+		pointer-events: none;
+		transition: max-height var(--transition), opacity var(--transition), margin-top var(--transition);
+	}
+
+	.site-header[data-menu-open='true'] .site-header__panel {
+		max-height: 28rem;
+		opacity: 1;
+		pointer-events: auto;
+		margin-top: 0.35rem;
+	}
+
+	.site-nav,
 	.site-header__actions {
-		justify-content: space-between;
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.site-nav {
+		padding-top: 0.25rem;
+	}
+
+	.site-nav a {
+		padding: 0.75rem 0.2rem;
+		border-bottom: 1px solid rgba(15, 18, 23, 0.08);
+	}
+
+	.site-header__actions {
+		justify-content: flex-start;
 	}
 
 	.site-footer__contact-block {
@@ -1384,7 +1494,7 @@ img {
 	}
 
 	.site-footer__links {
-		grid-template-columns: 1fr;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
@@ -1398,7 +1508,7 @@ img {
 	}
 
 	.site-footer__links {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: 1fr;
 	}
 }
 
@@ -1454,10 +1564,12 @@ img {
 		flex-direction: column;
 	}
 
-	.site-nav,
-	.site-header__actions,
 	.contact__cta-row {
 		flex-direction: column;
+	}
+
+	.site-footer__links {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
 	.testimonial-card:nth-child(2) {

@@ -15,15 +15,60 @@ const { contactHref = '/#contact' } = Astro.props;
 			<span class="site-header__monogram">SA</span>
 			<span>{siteData.company.shortName}</span>
 		</a>
-		<nav class="site-nav" aria-label="Primary navigation">
-			<a href="/#about">About</a>
-			<a href="/#services">Services</a>
-			<a href="/#process">Process</a>
-			<a href={contactHref}>Contact</a>
-		</nav>
-		<div class="site-header__actions">
-			<ThemeToggle />
-			<a class="button button--header" href={contactHref}>Talk To Us</a>
+		<button
+			class="site-header__toggle"
+			type="button"
+			aria-expanded="false"
+			aria-controls="site-header-panel"
+			aria-label="Toggle navigation"
+		>
+			<span></span>
+			<span></span>
+			<span></span>
+		</button>
+		<div class="site-header__panel" id="site-header-panel">
+			<nav class="site-nav" aria-label="Primary navigation">
+				<a href="/#about">About</a>
+				<a href="/#services">Services</a>
+				<a href="/#process">Process</a>
+				<a href={contactHref}>Contact</a>
+			</nav>
+			<div class="site-header__actions">
+				<ThemeToggle />
+				<a class="button button--header" href={contactHref}>Talk To Us</a>
+			</div>
 		</div>
 	</div>
 </header>
+
+<script is:inline>
+	document.querySelectorAll('.site-header').forEach((header) => {
+		const toggle = header.querySelector('.site-header__toggle');
+		const panel = header.querySelector('.site-header__panel');
+
+		if (!(toggle instanceof HTMLButtonElement) || !(panel instanceof HTMLElement)) return;
+
+		const setOpen = (isOpen) => {
+			header.setAttribute('data-menu-open', String(isOpen));
+			toggle.setAttribute('aria-expanded', String(isOpen));
+		};
+
+		toggle.addEventListener('click', () => {
+			setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+		});
+
+		panel.querySelectorAll('a').forEach((link) => {
+			link.addEventListener('click', () => {
+				if (window.innerWidth <= 980) {
+					setOpen(false);
+				}
+			});
+		});
+
+		window.addEventListener('resize', () => {
+			if (window.innerWidth > 980) {
+				setOpen(false);
+			}
+		});
+	});
+</script>
